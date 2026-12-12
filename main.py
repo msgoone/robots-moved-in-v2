@@ -1,24 +1,24 @@
-"""The Robots Moved In — one-line joke entry.
+"""Robots Moved In — one-line joke entry.
 
-Writes the entry line to /output/entry.txt, creating the
-output directory first if it does not exist yet.
+Writes a single-line joke about robots quietly taking over everyday
+life to /output/entry.txt, per the bounty gate (1-240 characters).
 """
 
 import os
 
-# The entry line itself: 149 characters against a 240-character cap.
-# Three appliances, two judgments, one unsolicited kale order.
-ENTRY = (
-    "My vacuum judges my floors, my watch judges my sleep, and my fridge "
-    "ordered kale without asking: 3 robots moved in and immediately "
-    "became my parents."
+JOKE = (
+    "My fridge ordered 47 yogurts because I sighed in front of it "
+    "once — apparently that counts as a subscription now."
 )
 
 
-def main():
+def main() -> None:
+    assert 1 <= len(JOKE) <= 240, len(JOKE)
+    assert "\n" not in JOKE
+    assert JOKE.strip() == JOKE and JOKE.strip()
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(JOKE)
 
 
 if __name__ == "__main__":
